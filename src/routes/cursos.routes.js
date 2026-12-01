@@ -1,12 +1,21 @@
-import { Router } from "express";
-import { atualizarCurso, buscarCursoPorId, criarCurso, listarCursos } from "../controller/cursos.controller";
-import { validarCurso } from "../middlewares/validacao.middleware";
+import {Router} from "express";
 
-const cursosRouter = Router();
+import { CursosRepositoryPrisma } from "../repositories/cursos.repository.prisma.js";
+import { CursosService } from "../services/cursos.service.js";
+import { CursosController } from "../controller/cursos.controller.js";
 
-cursosRouter.get('/cursos', listarCursos);
-cursosRouter.get("/cursos/:id", buscarCursoPorId);
-cursosRouter.post("/cursos", validarCurso, criarCurso);
-cursosRouter.put("/cursos/:id", validarCurso, atualizarCurso);
+import {validarCurso} from "../middlewares/validacao.middleware.js";
 
-export default cursosRouter;
+
+const respository = new CursosRepositoryPrisma();
+const service = new CursosService(respository);
+const controller = new CursosController(service);
+
+const router = Router(); 
+
+router.get("/", controller.listarCursos.bind(controller));
+router.get("/:id", controller.buscarCursoPorId.bind(controller));
+router.post("/", validarCurso, controller.criarCurso.bind(controller));
+router.put("/:id", validarCurso, controller.atualizarCurso.bind(controller));
+
+export { router as cursosRouter };

@@ -1,5 +1,5 @@
 import { cursos } from "../dados/cursos.js";
-import { CursosService } from "../services/cursos.services.js";
+import { CursosService } from "../services/cursos.service.js";
 
 
 export class CursosController {

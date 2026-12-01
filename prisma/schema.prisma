@@ -1,0 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Curso {
+  id Int @id @default(autoincrement())
+  nome String @unique
+  cargaHoraria Int @map("carga_horaria")
+  nivel String
+  preco Float
+  ativo Boolean @default(true)
+  @@map("cursos")
+  turmas Turma[]
+}
+
+model Turma {
+    id Int @id @default(autoincrement())
+    codigo String
+    semestre String
+    vagas Int
+    cursoId Int @map("curso_id")
+    curso Curso @relation(fields: [cursoId], references: [id])
+    @@unique([codigo, semestre])
+    @@map("turmas")
+}

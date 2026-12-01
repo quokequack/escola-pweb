@@ -1,13 +1,10 @@
 import express, { Router } from "express";
-import cursosRouter from "./src/routes/cursos.routes.js";
-
-const router = Router();
-router.use('/cursos', cursosRouter);
+import {cursosRouter} from "./src/routes/cursos.routes.js";
 
 const app = express();
 
-app.use(cursosRouter);
 app.use(express.json());
+app.use('/cursos', cursosRouter);
 
 
 const PORT = 3001;

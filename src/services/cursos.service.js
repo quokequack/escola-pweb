@@ -1,8 +1,8 @@
-import { CursosRepository } from "../repository/cursos.repository";
+import { CursosRepositoryPrisma } from "../repositories/cursos.repository.prisma.js";
 
-export class CursosService {
+export default class CursosService {
     constructor() {
-        this.repository = new CursosRepository;
+        this.repository = new CursosRepositoryPrisma;
     }
 
     async listarTodos() {

@@ -1,5 +1,4 @@
 import express, { Router } from "express";
-import { validarCurso } from "./src/middlewares/validacao.middleware.js";
 import cursosRouter from "./src/routes/cursos.routes.js";
 
 const router = Router();
